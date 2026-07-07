@@ -1,0 +1,11 @@
+{
+  "name": "tailor-mitra",
+  "version": "1.0.0",
+  "description": "Smart Tailoring Platform for Tailors and Customers",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx -y http-server . -p 3001"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

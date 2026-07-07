@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NKR Tailor - Bespoke Tailoring Experience</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Global Header -->
+    <header class="global-header">
+        <div class="header-container-fluid">
+            <div class="logo clickable" id="headerHomeLogo">
+                <i class="fa-solid fa-scissors brand-icon"></i>
+                <span class="brand-text">NKR<span class="brand-highlight">Tailor</span></span>
+            </div>
+            
+            <!-- Quick Back to Onboarding Portal Navigation Button -->
+            <button class="btn btn-secondary btn-sm" id="btnBackToPortal">
+                <i class="fa-solid fa-right-from-bracket"></i> Switch Portal / Log Out
+            </button>
+
+            <div class="user-profile-widget">
+                <div class="profile-info">
+                    <span class="profile-name" id="currentUserDisplayName">Guest Profile</span>
+                    <span class="profile-role" id="currentUserDisplayRole">Unauthenticated</span>
+                </div>
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-circle-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-main-content-fluid">
+
+        <!-- ================= LANDING PORTAL ONBOARDING SCREEN ================= -->
+        <section id="onboarding-landing" class="portal-section active">
+            <div class="landing-hero-container">
+                <div class="landing-welcome-card">
+                    <h1>Welcome to NKR Tailor</h1>
+                    <p class="subtitle">Bespoke Custom Stitching Platform for Customers, Tailors & Admins</p>
+                    
+                    <div class="portal-cards-grid">
+                        <!-- Portal Card 1: Customer -->
+                        <div class="portal-card-item" id="goToCustomerPortalBtn">
+                            <div class="card-icon-box cust-theme"><i class="fa-solid fa-user-tag"></i></div>
+                            <h3>I am a Customer</h3>
+                            <p>Search verified tailors nearby, save sizing measurements, and book custom stitching.</p>
+                            <button class="btn btn-primary btn-sm btn-full-width">Customer Log In</button>
+                        </div>
+
+                        <!-- Portal Card 2: Register Tailor -->
+                        <div class="portal-card-item" id="openTailorRegisterBtn">
+                            <div class="card-icon-box register-theme"><i class="fa-solid fa-shop"></i></div>
+                            <h3>Register Workshop</h3>
+                            <p>Are you a tailor? Sign up your shop, configure specialty skills, pricing, and start booking.</p>
+                            <button class="btn btn-accent btn-sm btn-full-width">Register Workshop</button>
+                        </div>
+
+                        <!-- Portal Card 3: Tailor Log In -->
+                        <div class="portal-card-item" id="openTailorLoginBtn">
+                            <div class="card-icon-box login-theme"><i class="fa-solid fa-user-tie"></i></div>
+                            <h3>Tailor Workshop Log In</h3>
+                            <p>Access your workshop stitching dashboard, manage orders, and edit sizing records.</p>
+                            <button class="btn btn-secondary btn-sm btn-full-width">Access Dashboard</button>
+                        </div>
+
+                        <!-- Portal Card 4: Admin Portal -->
+                        <div class="portal-card-item" id="goToAdminPortalBtn">
+                            <div class="card-icon-box admin-theme"><i class="fa-solid fa-user-gear"></i></div>
+                            <h3>System Administrator</h3>
+                            <p>Approve workshop licenses, verify registrations, and manage platform logs.</p>
+                            <button class="btn btn-secondary btn-sm btn-full-width">Operations Dashboard</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ================= CUSTOMER PORTAL ================= -->
+        <section id="customer-portal" class="portal-section">
+            <div class="portal-layout-fluid">
+                <!-- Customer Sidebar -->
+                <aside class="portal-sidebar-dark">
+                    <ul class="sidebar-menu">
+                        <li class="menu-item active" data-tab="cust-find-tailor">
+                            <i class="fa-solid fa-compass"></i>
+                            <span>Find Tailor Master</span>
+                        </li>
+                        <li class="menu-item" data-tab="cust-measurements">
+                            <i class="fa-solid fa-ruler-combined"></i>
+                            <span>My Measurement Book</span>
+                        </li>
+                        <li class="menu-item" data-tab="cust-orders">
+                            <i class="fa-solid fa-box-open"></i>
+                            <span>My Orders & Status</span>
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- Customer Main View -->
+                <div class="portal-body-fluid">
+                    <!-- Tab: Find Tailors -->
+                    <div id="cust-find-tailor" class="tab-content active">
+                        <div class="view-header">
+                            <div>
+                                <h1>Find Your Stitch Master</h1>
+                                <p class="subtitle">Choose a verified custom tailor in your city.</p>
+                            </div>
+                            <div class="filter-controls-group">
+                                <div class="form-group inline-select">
+                                    <label for="location-filter">City Location:</label>
+                                    <select id="location-filter" class="form-select">
+                                        <option value="all">All Cities</option>
+                                        <option value="Noida">Noida</option>
+                                        <option value="Delhi">Delhi</option>
+                                        <option value="Bengaluru">Bengaluru</option>
+                                        <option value="Mumbai">Mumbai</option>
+                                    </select>
+                                </div>
+                                <div class="form-group inline-select">
+                                    <label for="specialty-filter">Speciality:</label>
+                                    <select id="specialty-filter" class="form-select">
+                                        <option value="all">All Specialities</option>
+                                        <option value="Shirt">Mens Shirts</option>
+                                        <option value="Pants">Mens Trousers</option>
+                                        <option value="Suit">Mens Suits & Blazers</option>
+                                        <option value="Kurta">Traditional Kurta</option>
+                                        <option value="Blouse">Womens Blouse</option>
+                                        <option value="Lehenga">Lehenga & Skirt</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Busy Banner / Capacity Alert Box (Dynamic) -->
+                        <div id="customerCapacityBanner" class="alert-banner-warning" style="display:none; margin-bottom: 20px;">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span><strong>Attention:</strong> Some Tailor Masters are currently fully occupied. You can still send requests, but scheduling is limited.</span>
+                        </div>
+
+                        <!-- Tailors Grid -->
+                        <div class="tailor-grid" id="tailorsContainer">
+                            <!-- Dynamic tailors listings -->
+                        </div>
+                    </div>
+
+                    <!-- Tab: Measurements -->
+                    <div id="cust-measurements" class="tab-content">
+                        <div class="view-header">
+                            <div>
+                                <h1>My Measurement Book</h1>
+                                <p class="subtitle">Manage sizes. Changes by tailors or you are saved with user-specific audit records.</p>
+                            </div>
+                            <button class="btn btn-primary" id="openNewMeasurementModal">
+                                <i class="fa-solid fa-plus"></i> Add New Profile
+                            </button>
+                        </div>
+
+                        <div class="measurement-profiles-grid" id="measurementProfilesContainer">
+                            <!-- Dynamic sizing profiles -->
+                        </div>
+                    </div>
+
+                    <!-- Tab: My Orders -->
+                    <div id="cust-orders" class="tab-content">
+                        <div class="view-header">
+                            <div>
+                                <h1>My Tailoring Orders</h1>
+                                <p class="subtitle">Real-time status updates of your fabric pickup, cutting, and stitching status.</p>
+                            </div>
+                        </div>
+
+                        <div class="orders-list" id="customerOrdersContainer">
+                            <!-- Dynamic orders tracker cards -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAILOR PORTAL ================= -->
+        <section id="tailor-portal" class="portal-section">
+            <div class="portal-layout-fluid">
+                <!-- Tailor Sidebar -->
+                <aside class="portal-sidebar-dark">
+                    <div class="tailor-profile-summary">
+                        <h4 id="tailorShopName">NKR Tailoring Hub</h4>
+                        <p class="tailor-owner" id="tailorOwnerName">Master Ram Lal</p>
+                        <span class="badge badge-success">Active & Booking Slots Open</span>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li class="menu-item active" data-tab="tailor-workbench">
+                            <i class="fa-solid fa-bars-progress"></i>
+                            <span>Stitching Workbench</span>
+                        </li>
+                        <li class="menu-item" data-tab="tailor-services">
+                            <i class="fa-solid fa-tags"></i>
+                            <span>Skills & Prices</span>
+                        </li>
+                        <li class="menu-item" data-tab="tailor-calendar">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span>Manage Bookings</span>
+                        </li>
+                        <li class="menu-item" data-tab="tailor-clients">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Client Measurement DB</span>
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- Tailor Main View -->
+                <div class="portal-body-fluid">
+                    <!-- Tab: Stitching Workbench -->
+                    <div id="tailor-workbench" class="tab-content active">
+                        <div class="view-header">
+                            <div>
+                                <h1>Stitching Workbench</h1>
+                                <p class="subtitle">Manage stitching pipeline stages. Tailors can review client sizing values here.</p>
+                            </div>
+                            <div class="workbench-stats">
+                                <div class="stat-badge">
+                                    <span class="stat-num" id="tailorActiveCount">0</span> Active Orders
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kanban Board -->
+                        <div class="kanban-board">
+                            <!-- Column 1: Review -->
+                            <div class="kanban-column" id="col-review">
+                                <div class="column-header review-col">
+                                    <h3>New Requests <span class="col-count" id="count-review">0</span></h3>
+                                </div>
+                                <div class="column-cards" id="cards-review"></div>
+                            </div>
+
+                            <!-- Column 2: Fabric Awaiting -->
+                            <div class="kanban-column" id="col-fabric">
+                                <div class="column-header fabric-col">
+                                    <h3>Fabric Transit <span class="col-count" id="count-fabric">0</span></h3>
+                                </div>
+                                <div class="column-cards" id="cards-fabric"></div>
+                            </div>
+
+                            <!-- Column 3: Cutting -->
+                            <div class="kanban-column" id="col-cutting">
+                                <div class="column-header cutting-col">
+                                    <h3>Cutting & Design <span class="col-count" id="count-cutting">0</span></h3>
+                                </div>
+                                <div class="column-cards" id="cards-cutting"></div>
+                            </div>
+
+                            <!-- Column 4: Stitching -->
+                            <div class="kanban-column" id="col-stitching">
+                                <div class="column-header stitching-col">
+                                    <h3>Stitching Work <span class="col-count" id="count-stitching">0</span></h3>
+                                </div>
+                                <div class="column-cards" id="cards-stitching"></div>
+                            </div>
+
+                            <!-- Column 5: Trial / Delivery -->
+                            <div class="kanban-column" id="col-ready">
+                                <div class="column-header ready-col">
+                                    <h3>Trial & Delivery <span class="col-count" id="count-ready">0</span></h3>
+                                </div>
+                                <div class="column-cards" id="cards-ready"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Services & Skills Manager -->
+                    <div id="tailor-services" class="tab-content">
+                        <div class="view-header">
+                            <div>
+                                <h1>Specialized Skills & Styling Services</h1>
+                                <p class="subtitle">Configure what clothes you stitch, your pricing, and weekly order limits.</p>
+                            </div>
+                        </div>
+
+                        <div class="skills-settings-card">
+                            <h2>Specialty Catalog & Baseline Pricing</h2>
+                            <p class="section-description">Toggle items you stitch and define baseline rates. Customers will choose from these items.</p>
+                            
+                            <form id="tailorSkillsForm" class="skills-form">
+                                <div class="skill-item-row">
+                                    <div class="checkbox-label">
+                                        <input type="checkbox" id="skill-shirt" name="skill_Shirt" checked>
+                                        <label for="skill-shirt">Men's Casual / Formal Shirt</label>
+                                    </div>
+                                    <div class="input-group-price">
+                                        <span class="currency-symbol">₹</span>
+                                        <input type="number" id="price-shirt" name="price_Shirt" value="450" class="form-input text-right">
+                                    </div>
+                                </div>
+
+                                <div class="skill-item-row">
+                                    <div class="checkbox-label">
+                                        <input type="checkbox" id="skill-pants" name="skill_Pants" checked>
+                                        <label for="skill-pants">Men's Trouser / Chino</label>
+                                    </div>
+                                    <div class="input-group-price">
+                                        <span class="currency-symbol">₹</span>
+                                        <input type="number" id="price-pants" name="price_Pants" value="500" class="form-input text-right">
+                                    </div>
+                                </div>
+
+                                <div class="skill-item-row">
+                                    <div class="checkbox-label">
+                                        <input type="checkbox" id="skill-suit" name="skill_Suit" checked>
+                                        <label for="skill-suit">Formal 2-Piece Suit</label>
+                                    </div>
+                                    <div class="input-group-price">
+                                        <span class="currency-symbol">₹</span>
+                                        <input type="number" id="price-suit" name="price_Suit" value="3500" class="form-input text-right">
+                                    </div>
+                                </div>
+
+                                <div class="skill-item-row">
+                                    <div class="checkbox-label">
+                                        <input type="checkbox" id="skill-kurta" name="skill_Kurta" checked>
+                                        <label for="skill-kurta">Traditional Kurta & Pyjama</label>
+                                    </div>
+                                    <div class="input-group-price">
+                                        <span class="currency-symbol">₹</span>
+                                        <input type="number" id="price-kurta" name="price_Kurta" value="800" class="form-input text-right">
+                                    </div>
+                                </div>
+
+                                <div class="skill-item-row">
+                                    <div class="checkbox-label">
+                                        <input type="checkbox" id="skill-blouse" name="skill_Blouse">
+                                        <label for="skill-blouse">Women's Designer Blouse</label>
+                                    </div>
+                                    <div class="input-group-price">
+                                        <span class="currency-symbol">₹</span>
+                                        <input type="number" id="price-blouse" name="price_Blouse" value="650" class="form-input text-right">
+                                    </div>
+                                </div>
+
+                                <div class="skill-item-row">
+                                    <div class="checkbox-label">
+                                        <input type="checkbox" id="skill-lehenga" name="skill_Lehenga">
+                                        <label for="skill-lehenga">Designer Lehenga & Skirt</label>
+                                    </div>
+                                    <div class="input-group-price">
+                                        <span class="currency-symbol">₹</span>
+                                        <input type="number" id="price-lehenga" name="price_Lehenga" value="2500" class="form-input text-right">
+                                    </div>
+                                </div>
+
+                                <div class="form-group margin-top-lg">
+                                    <label for="tailorCapacity">Maximum Active Orders Capacity</label>
+                                    <input type="number" id="tailorCapacity" name="capacity" value="5" class="form-input max-w-sm">
+                                    <span class="helper-text">Once reached, the platform alerts customers and disables new bookings.</span>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary margin-top-md">Save Catalog Settings</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Manage Bookings (Calendar Planner) -->
+                    <div id="tailor-calendar" class="tab-content">
+                        <div class="view-header">
+                            <div>
+                                <h1>Manage Booking Calendar</h1>
+                                <p class="subtitle">Select dates on the calendar to block bookings (e.g. fully occupied days, holidays).</p>
+                            </div>
+                        </div>
+
+                        <div class="calendar-planner-card">
+                            <div class="calendar-header-picker">
+                                <h2 id="calendarMonthTitle">July 2026</h2>
+                                <span class="badge badge-warning">Click a date box to block or unblock it</span>
+                            </div>
+                            
+                            <div class="calendar-grid-header">
+                                <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+                            </div>
+                            <div class="calendar-grid-days" id="calendarDaysGrid">
+                                <!-- Calendar days injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Client Measurement DB -->
+                    <div id="tailor-clients" class="tab-content">
+                        <div class="view-header">
+                            <div>
+                                <h1>Client Measurement Database</h1>
+                                <p class="subtitle">Quick search and view of all client measurements. Tailors can modify values directly.</p>
+                            </div>
+                        </div>
+
+                        <div class="db-controls">
+                            <input type="text" id="searchClientDb" placeholder="Search by client name or garment..." class="form-input max-w-sm">
+                        </div>
+
+                        <div class="client-table-container">
+                            <table class="client-table">
+                                <thead>
+                                    <tr>
+                                        <th>Client Name</th>
+                                        <th>Apparel Type</th>
+                                        <th>Stitched Before</th>
+                                        <th>Last Update</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tailorClientTableBody">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ADMIN PORTAL ================= -->
+        <section id="admin-portal" class="portal-section">
+            <div class="portal-layout-fluid">
+                <!-- Admin Sidebar -->
+                <aside class="portal-sidebar-dark">
+                    <ul class="sidebar-menu">
+                        <li class="menu-item active" data-tab="admin-dashboard">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>Admin Overview</span>
+                        </li>
+                        <li class="menu-item" data-tab="admin-tailors">
+                            <i class="fa-solid fa-user-tag"></i>
+                            <span>Verify Tailors</span>
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- Admin Main Body -->
+                <div class="portal-body-fluid">
+                    <!-- Tab: Dashboard -->
+                    <div id="admin-dashboard" class="tab-content active">
+                        <div class="view-header">
+                            <div>
+                                <h1>System Admin Overview</h1>
+                                <p class="subtitle">Platform activities, tailors validation, and system-wide metrics</p>
+                            </div>
+                        </div>
+
+                        <!-- Stats Grid -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fa-solid fa-scissors"></i></div>
+                                <div class="stat-val" id="adminTotalTailors">4</div>
+                                <div class="stat-lbl">Registered Tailor Masters</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                                <div class="stat-val" id="adminTotalUsers">8</div>
+                                <div class="stat-lbl">Active Customers</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fa-solid fa-truck"></i></div>
+                                <div class="stat-val" id="adminActiveDeliveries">2</div>
+                                <div class="stat-lbl">Courier Deliveries Pending</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                                <div class="stat-val" id="adminCommissionEarned">₹1,850</div>
+                                <div class="stat-lbl">Commission Generated (5%)</div>
+                            </div>
+                        </div>
+
+                        <!-- Global Orders Log -->
+                        <div class="global-orders-log margin-top-lg">
+                            <h2>Global Stitching Logs & Monitoring</h2>
+                            <div class="client-table-container">
+                                <table class="client-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer Name</th>
+                                            <th>Tailor Assigned</th>
+                                            <th>Apparel</th>
+                                            <th>Fabric Delivery Status</th>
+                                            <th>Current Stage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminGlobalOrdersTable">
+                                        <!-- Dynamically loaded -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Verify Tailors -->
+                    <div id="admin-tailors" class="tab-content">
+                        <div class="view-header">
+                            <div>
+                                <h1>Verify Tailor Masters</h1>
+                                <p class="subtitle">Review tailoring workshop credentials and authorize on application</p>
+                            </div>
+                        </div>
+
+                        <div class="tailor-verifications-list" id="adminTailorVerificationsContainer">
+                            <!-- Dynamic verifications -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= MODALS & ONBOARDING FORMS ================= -->
+
+    <!-- Modal: Customer Log In -->
+    <div id="customerLoginModal" class="modal-overlay">
+        <div class="modal-card modal-card-sm">
+            <button class="modal-close" id="closeCustLoginModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2>Customer Login</h2>
+                <p class="subtitle">Log in to browse tailors and check booking statuses</p>
+            </div>
+            <div class="modal-body">
+                <form id="customerLoginForm">
+                    <div class="form-group">
+                        <label for="custUsername">Username</label>
+                        <input type="text" id="custUsername" class="form-input" value="customer" placeholder="Enter username" required>
+                        <span class="helper-text">Default demo username: <strong>customer</strong></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="custPassword">Password</label>
+                        <input type="password" id="custPassword" class="form-input" value="customer123" placeholder="Enter password" required>
+                        <span class="helper-text">Default demo password: <strong>customer123</strong></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width margin-top-md">Verify & Log In</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Admin Log In -->
+    <div id="adminLoginModal" class="modal-overlay">
+        <div class="modal-card modal-card-sm">
+            <button class="modal-close" id="closeAdminLoginModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2>Administrator Login</h2>
+                <p class="subtitle">Enter platform administration credentials</p>
+            </div>
+            <div class="modal-body">
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="adminUsername">Admin Username</label>
+                        <input type="text" id="adminUsername" class="form-input" value="admin" placeholder="Enter admin username" required>
+                        <span class="helper-text">Default demo username: <strong>admin</strong></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Admin Password</label>
+                        <input type="password" id="adminPassword" class="form-input" value="admin123" placeholder="Enter admin password" required>
+                        <span class="helper-text">Default demo password: <strong>admin123</strong></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width margin-top-md">Verify & Log In</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Register Tailor Workshop -->
+    <div id="tailorRegisterModal" class="modal-overlay">
+        <div class="modal-card modal-card-lg">
+            <button class="modal-close" id="closeRegisterModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2>Register Your Custom Tailor Workshop</h2>
+                <p class="subtitle">Join NKR Tailor as a Stitching Master. Registration requires Admin authorization.</p>
+            </div>
+            <div class="modal-body">
+                <form id="tailorRegisterForm">
+                    <div class="customizer-options-grid">
+                        <div class="form-group">
+                            <label for="regOwnerName">Stitch Master (Owner) Name</label>
+                            <input type="text" id="regOwnerName" class="form-input" placeholder="e.g. Master Shubh Lal" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regShopName">Workshop / Shop Name</label>
+                            <input type="text" id="regShopName" class="form-input" placeholder="e.g. Shubh Stitching House" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regCity">City / Location</label>
+                            <select id="regCity" class="form-select" required>
+                                <option value="Noida">Noida</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Bengaluru">Bengaluru</option>
+                                <option value="Mumbai">Mumbai</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="regCapacity">Weekly Capacity (Max Active Orders)</label>
+                            <input type="number" id="regCapacity" class="form-input" value="5" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Access Password (For logging in)</label>
+                            <input type="password" id="regPassword" class="form-input" placeholder="Set custom password" value="tailor123" required>
+                            <span class="helper-text">Default demo password preset: <strong>tailor123</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="form-section-card margin-top-md">
+                        <h3>Garments Specialties & Baseline Stitching Rates</h3>
+                        <p class="card-hint">Check the clothes you customize and set your baseline stitching price (₹)</p>
+                        
+                        <div class="skills-checkbox-grid">
+                            <div class="skill-checkbox-row">
+                                <input type="checkbox" id="reg-skill-Shirt" checked>
+                                <label for="reg-skill-Shirt">Men's Shirt</label>
+                                <input type="number" id="reg-price-Shirt" class="form-input text-right width-sm" value="400">
+                            </div>
+                            <div class="skill-checkbox-row">
+                                <input type="checkbox" id="reg-skill-Pants" checked>
+                                <label for="reg-skill-Pants">Men's Trousers</label>
+                                <input type="number" id="reg-price-Pants" class="form-input text-right width-sm" value="450">
+                            </div>
+                            <div class="skill-checkbox-row">
+                                <input type="checkbox" id="reg-skill-Suit" checked>
+                                <label for="reg-skill-Suit">Bespoke Suit</label>
+                                <input type="number" id="reg-price-Suit" class="form-input text-right width-sm" value="3000">
+                            </div>
+                            <div class="skill-checkbox-row">
+                                <input type="checkbox" id="reg-skill-Kurta" checked>
+                                <label for="reg-skill-Kurta">Traditional Kurta</label>
+                                <input type="number" id="reg-price-Kurta" class="form-input text-right width-sm" value="700">
+                            </div>
+                            <div class="skill-checkbox-row">
+                                <input type="checkbox" id="reg-skill-Blouse">
+                                <label for="reg-skill-Blouse">Women's Blouse</label>
+                                <input type="number" id="reg-price-Blouse" class="form-input text-right width-sm" value="600">
+                            </div>
+                            <div class="skill-checkbox-row">
+                                <input type="checkbox" id="reg-skill-Lehenga">
+                                <label for="reg-skill-Lehenga">Traditional Lehenga</label>
+                                <input type="number" id="reg-price-Lehenga" class="form-input text-right width-sm" value="2200">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions margin-top-lg">
+                        <button type="button" class="btn btn-secondary" id="cancelRegisterBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit Registration</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Tailor Workshop Log In Selector -->
+    <div id="tailorLoginModal" class="modal-overlay">
+        <div class="modal-card modal-card-sm">
+            <button class="modal-close" id="closeLoginModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2>Tailor Workshop Access</h2>
+                <p class="subtitle">Select your registered workshop profile and enter password</p>
+            </div>
+            <div class="modal-body">
+                <form id="tailorLoginForm">
+                    <div class="form-group">
+                        <label for="loginTailorSelect">Select Workshop Name</label>
+                        <select id="loginTailorSelect" class="form-select" required>
+                            <!-- Injected dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginTailorPassword">Workshop Password</label>
+                        <input type="password" id="loginTailorPassword" class="form-input" value="tailor123" placeholder="Enter workshop password" required>
+                        <span class="helper-text">Default demo password for preloaded workshops: <strong>tailor123</strong></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width margin-top-md">Verify & Access Workbench</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Book Stitching & Customizer -->
+    <div id="orderBookingModal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" id="closeOrderModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2>Configure Custom Stitching Order</h2>
+                <p id="modalTailorTitle">Requesting Master Ram Lal</p>
+            </div>
+            
+            <!-- Alert if Tailor is busy -->
+            <div id="tailorBusyWarningBanner" class="alert-banner-danger" style="display:none; margin-bottom: 16px;">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span><strong>WARNING:</strong> This Tailor Master is fully occupied! You can request, but completion times might extend beyond standard slots.</span>
+            </div>
+
+            <div class="modal-body">
+                <form id="orderPlacementForm">
+                    <!-- Hidden fields -->
+                    <input type="hidden" id="orderTargetTailorId">
+
+                    <!-- Step 1: Select Garment and Styles -->
+                    <div class="form-section-card">
+                        <div class="flex-justify-between">
+                            <h3>1. Design & Garment Options</h3>
+                            <button type="button" class="btn btn-accent btn-sm" id="openAiFabricRecommenderBtn">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> AI Fabric Suggestion
+                            </button>
+                        </div>
+                        
+                        <div class="form-group margin-top-sm">
+                            <label for="orderGarmentType">What do you want to stitch?</label>
+                            <select id="orderGarmentType" class="form-select" required>
+                                <!-- Populate dynamically -->
+                            </select>
+                        </div>
+
+                        <div class="customizer-options-grid" id="customizerSpecsGrid">
+                            <!-- Dynamic inputs based on selection -->
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Choose Measurements -->
+                    <div class="form-section-card margin-top-md">
+                        <h3>2. Select Measurements Profile</h3>
+                        <p class="card-hint">Choose an existing profile or add a new measurement below</p>
+                        
+                        <div class="form-row-align">
+                            <div class="form-group flex-grow">
+                                <label for="orderMeasurementProfileSelect">Select saved measurement profile</label>
+                                <select id="orderMeasurementProfileSelect" class="form-select" required>
+                                    <!-- Dynamic options -->
+                                </select>
+                            </div>
+                            <button type="button" class="btn btn-secondary self-end" id="orderQuickAddMeasurementBtn">
+                                <i class="fa-solid fa-plus"></i> New Profile
+                            </button>
+                        </div>
+
+                        <div class="selected-measurement-preview" id="selectedMeasurementPreview">
+                            <!-- Sizing summary -->
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Fabric Logistics -->
+                    <div class="form-section-card margin-top-md">
+                        <h3>3. Delivery & Fabric Logistics</h3>
+                        
+                        <div class="form-group">
+                            <label for="orderAppointmentDate">Select Desired Completion Date (Delivery standard is 10 days out)</label>
+                            <input type="date" id="orderAppointmentDate" class="form-input" required>
+                            <span class="helper-text" id="deliveryDateWarningHelp">Standard processing is 10 days from fabric receipt. Blocked dates by the tailor will display a warning.</span>
+                        </div>
+
+                        <label class="margin-top-sm block-label">How will you provide the cloth fabric?</label>
+                        <div class="fabric-options-container">
+                            <label class="fabric-card-option">
+                                <input type="radio" name="fabric_method" value="courier" checked>
+                                <div class="option-content">
+                                    <i class="fa-solid fa-truck-pickup option-icon"></i>
+                                    <span class="option-title">App Courier Pickup</span>
+                                    <span class="option-desc">Courier will collect fabric from your home (+₹50)</span>
+                                </div>
+                            </label>
+
+                            <label class="fabric-card-option">
+                                <input type="radio" name="fabric_method" value="self">
+                                <div class="option-content">
+                                    <i class="fa-solid fa-person-walking option-icon"></i>
+                                    <span class="option-title">Drop off at shop</span>
+                                    <span class="option-desc">Drop fabric yourself at tailor master's location</span>
+                                </div>
+                            </label>
+
+                            <label class="fabric-card-option">
+                                <input type="radio" name="fabric_method" value="tailor_material">
+                                <div class="option-content">
+                                    <i class="fa-solid fa-shirt option-icon"></i>
+                                    <span class="option-title">Tailor Fabric</span>
+                                    <span class="option-desc">Tailor will supply the material (charged in final invoice)</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="form-group margin-top-md" id="fabricPhotoGroup">
+                            <label for="fabricPhoto">Upload Fabric Photo (Optional)</label>
+                            <input type="file" id="fabricPhoto" class="form-input" accept="image/*">
+                            <div class="fabric-preview-thumb-box" id="fabricPreviewThumbBox" style="display:none; margin-top:10px;">
+                                <img id="fabricPreviewThumb" src="" alt="fabric preview" style="max-height:80px; border-radius:4px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total cost estimation box -->
+                    <div class="pricing-summary-box margin-top-md">
+                        <div class="price-row">
+                            <span>Base Stitching Charge:</span>
+                            <span id="priceSummaryBase">₹0</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Courier logistics Fee:</span>
+                            <span id="priceSummaryLogistics">₹50</span>
+                        </div>
+                        <hr class="price-divider">
+                        <div class="price-row total-row">
+                            <span>Estimated Total:</span>
+                            <span id="priceSummaryTotal">₹50</span>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions margin-top-lg">
+                        <button type="button" class="btn btn-secondary" id="cancelOrderModal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="confirmOrderSubmitBtn">Confirm & Send Clothes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: View Measurements Detail + Audit Log -->
+    <div id="viewMeasurementsModal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" id="closeViewMeasurementsModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2 id="viewMeasurementTitle">Client Measurement Details</h2>
+                <p id="viewMeasurementSub">Owner: Rahul Sharma</p>
+            </div>
+            <div class="modal-body">
+                <div class="measure-view-split">
+                    <!-- Sizing parameter list -->
+                    <div class="measure-table-panel">
+                        <h3>Sizing Parameters</h3>
+                        <form id="viewMeasurementEditForm">
+                            <input type="hidden" id="editMeasurementProfileId">
+                            <div class="measurement-details-table" id="viewMeasurementTableContainer">
+                                <!-- Dynamic rows -->
+                            </div>
+                            <div class="margin-top-md text-right" id="editMeasurementActions" style="display:none;">
+                                <button type="button" class="btn btn-secondary btn-sm" id="cancelEditMeasurementBtn">Cancel</button>
+                                <button type="submit" class="btn btn-primary btn-sm">Save Sizing Changes</button>
+                            </div>
+                        </form>
+                        <button class="btn btn-secondary btn-sm margin-top-md btn-full-width" id="toggleEditMeasurementBtn">
+                            <i class="fa-solid fa-pen-to-square"></i> Modify Sizing Measurements
+                        </button>
+                    </div>
+                    
+                    <!-- Sizing modification logs audit trail -->
+                    <div class="measure-history-panel">
+                        <h3>Modification History (Audit Log)</h3>
+                        <div class="audit-history-timeline" id="auditHistoryTimeline">
+                            <!-- Dynamic logs timeline -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: View Fabric & Design (For Tailor/Client) -->
+    <div id="viewDesignSpecsModal" class="modal-overlay">
+        <div class="modal-card modal-card-md">
+            <button class="modal-close" id="closeDesignSpecsModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2 id="designSpecsTitle">Fabric & Design Details</h2>
+                <p id="designSpecsSubtitle">Order Details</p>
+            </div>
+            <div class="modal-body text-center">
+                <div class="design-specs-view-box">
+                    <div class="design-specs-image-container" style="margin-bottom: 16px;">
+                        <h4 style="margin-bottom:8px; color:var(--text-dark);">Fabric & Outfit Mockup</h4>
+                        <img id="designSpecsImage" src="" alt="Design Preview" style="max-width: 100%; max-height: 320px; border-radius: 8px; box-shadow: var(--shadow-sm); object-fit: contain; margin-top: 8px;">
+                    </div>
+                    <div class="design-specs-info-table" style="text-align: left; padding: 16px; background: var(--bg-light); border-radius: 8px;">
+                        <h4 style="margin-bottom: 10px; color: var(--text-dark); border-bottom: 1px solid var(--border-light); padding-bottom: 6px;">Styling Specifications</h4>
+                        <div id="designSpecsTableContainer" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px;">
+                            <!-- Styling specifications injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add New Measurement Profile (with visual instruction & AI camera scanner) -->
+    <div id="newMeasurementModal" class="modal-overlay">
+        <div class="modal-card modal-card-lg">
+            <button class="modal-close" id="closeMeasurementModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2>Create Sizing Measurement Profile</h2>
+                <p class="subtitle">Fill sizes manually, or click the AI scanner button to calculate sizes automatically via camera.</p>
+            </div>
+            <div class="modal-body split-body">
+                <!-- Form Inputs -->
+                <div class="form-half">
+                    <form id="measurementCreationForm">
+                        <div class="form-group">
+                            <label for="measureProfileName">Profile Name (e.g., Self, Father, Sister)</label>
+                            <input type="text" id="measureProfileName" class="form-input" placeholder="e.g., Rahul - Shirt Fit" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="measureApparelCategory">Apparel Category</label>
+                            <select id="measureApparelCategory" class="form-select" required>
+                                <option value="Shirt">Mens Shirt / Top</option>
+                                <option value="Pants">Mens Pants / Trouser</option>
+                                <option value="Suit">Mens Suit</option>
+                                <option value="Kurta">Traditional Kurta</option>
+                                <option value="Blouse">Womens Blouse</option>
+                                <option value="Lehenga">Womens Lehenga</option>
+                            </select>
+                        </div>
+
+                        <!-- AI Body Scanner Button -->
+                        <button type="button" class="btn btn-accent btn-full-width margin-bottom-md" id="openScannerBtn">
+                            <i class="fa-solid fa-camera"></i> Scan Body Size (AI Camera)
+                        </button>
+
+                        <div class="measurement-fields-inputs" id="measurementFormFields">
+                            <!-- Fields populated dynamically -->
+                        </div>
+
+                        <div class="modal-actions margin-top-lg">
+                            <button type="button" class="btn btn-secondary" id="cancelMeasurementModal">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Profile</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Visual Help Sidebar -->
+                <div class="visual-help-half">
+                    <h3>Visual Measurement Guide</h3>
+                    <p class="help-desc">Select any measurement box on the left, and check the guide diagram below to place the tape correctly.</p>
+                    <div class="guide-display-box">
+                        <div class="visual-illustration-container">
+                            <div class="body-dummy-svg">
+                                <svg width="240" height="340" viewBox="0 0 240 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="dummy-vector">
+                                    <path d="M120 70C131.046 70 140 61.0457 140 50C140 38.9543 131.046 30 120 30C108.954 30 100 38.9543 100 50C100 61.0457 108.954 70 120 70Z" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
+                                    <path id="guide-neck" d="M110 70C115 73 125 73 130 70" stroke="#94A3B8" stroke-width="3" stroke-dasharray="3 3"/>
+                                    <path d="M100 80C75 83 60 90 60 115V200" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M140 80C165 83 180 90 180 115V200" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
+                                    <path id="guide-chest" d="M62 120H178" stroke="#94A3B8" stroke-width="3" stroke-dasharray="3 3"/>
+                                    <path id="guide-waist" d="M70 180H170" stroke="#94A3B8" stroke-width="3" stroke-dasharray="3 3"/>
+                                    <path id="guide-sleeve" d="M60 90V160" stroke="#94A3B8" stroke-width="3" stroke-dasharray="3 3"/>
+                                    <path d="M90 200V320" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M150 200V320" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M90 200H150" stroke="#E2E8F0" stroke-width="3"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="guide-text-card">
+                            <h4 id="guideTipTitle">Neck Circumference</h4>
+                            <p id="guideTipDesc">Wrap the measuring tape around your neck, just below your Adam's apple. Keep one finger between your neck and the tape for a comfortable fit.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: AI Body Scanner (Stand Straight Simulation) -->
+    <div id="bodyScannerModal" class="modal-overlay">
+        <div class="modal-card modal-card-md">
+            <button class="modal-close" id="closeScannerModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2>AI Body Sizing Scanner</h2>
+                <p class="subtitle">Simulate camera scan to auto-measure body size.</p>
+            </div>
+            <div class="modal-body text-center">
+                <div class="scanner-viewport-container">
+                    <div class="scanner-camera-feed" id="scannerCameraFeed">
+                        <div class="camera-silhouette-overlay">
+                            <svg width="220" height="340" viewBox="0 0 220 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M110 50C118.284 50 125 43.2843 125 35C125 26.7157 118.284 20 110 20C101.716 20 95 26.7157 95 35C95 43.2843 101.716 50 110 50Z" stroke="#00FFCC" stroke-width="2" stroke-dasharray="4 4"/>
+                                <path d="M95 55C75 60 60 70 60 95V200C60 210 70 215 70 215V320H150V215C150 215 160 210 160 200V95C160 70 145 60 125 55" stroke="#00FFCC" stroke-width="2" stroke-dasharray="4 4"/>
+                            </svg>
+                        </div>
+                        <div class="scanner-laser-line" id="scannerLaserLine"></div>
+                        <div class="scanner-overlay-text" id="scannerInstructions">Stand straight and center your body outline</div>
+                    </div>
+                </div>
+
+                <div class="scanner-controls-box margin-top-md">
+                    <div class="form-group inline-form-group">
+                        <label for="scannerHeightInput">Your Height (cm):</label>
+                        <input type="number" id="scannerHeightInput" class="form-input inline-input" value="175" style="width: 80px;">
+                    </div>
+                    <button type="button" class="btn btn-primary" id="startScanBtn">
+                        <i class="fa-solid fa-arrows-to-eye"></i> Begin Scanning
+                    </button>
+                    <button type="button" class="btn btn-success" id="captureScanBtn" style="display:none;">
+                        <i class="fa-solid fa-circle-check"></i> Save Calculated Sizes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: AI Fabric Style Suggestion -->
+    <div id="aiFabricModal" class="modal-overlay">
+        <div class="modal-card modal-card-lg">
+            <button class="modal-close" id="closeFabricModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2>AI Fabric Design Recommendations</h2>
+                <p class="subtitle">Upload a fabric photo to suggest stitching cuts matching your occasion style type.</p>
+            </div>
+            <div class="modal-body split-body">
+                <!-- Inputs -->
+                <div class="form-half">
+                    <div class="form-group">
+                        <label for="aiFabricUploadInput">Select Fabric Pattern Image</label>
+                        <input type="file" id="aiFabricUploadInput" class="form-input" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label for="aiOccasionSelect">Style Occasion Type</label>
+                        <select id="aiOccasionSelect" class="form-select">
+                            <option value="formal">Formal & Corporate Wear</option>
+                            <option value="festive">Festive / Ceremonial Gold Cuts</option>
+                            <option value="authentic">Authentic / Traditional Heritage</option>
+                            <option value="normal">Normal / Casual Wear</option>
+                        </select>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary btn-full-width" id="runAiFabricAnalysisBtn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate AI Stitch Suggestions
+                    </button>
+
+                    <!-- Dynamic preview of fabric uploaded -->
+                    <div class="fabric-upload-preview-box margin-top-md" id="fabricUploadPreviewBox" style="display:none;">
+                        <h4>Uploaded Fabric</h4>
+                        <img id="fabricUploadPreview" src="" alt="uploaded fabric" style="width: 100%; border-radius: 8px; margin-top: 8px; max-height: 180px; object-fit: cover;">
+                    </div>
+                </div>
+
+                <!-- Suggestions list -->
+                <div class="visual-help-half" style="border-left: 1px solid var(--border-light); padding-left: 32px;">
+                    <h3>Suggested Styles</h3>
+                    <div class="ai-suggestions-results-scroll" id="aiFabricResultsBox">
+                        <p class="help-desc" id="aiPromptMessage">Upload fabric and click analysis on the left to review custom stitching design recommendations.</p>
+                        <div class="suggestion-cards-grid" id="suggestionCardsContainer">
+                            <!-- Suggestion items injected -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="app.js"></script>
+</body>
+</html>
